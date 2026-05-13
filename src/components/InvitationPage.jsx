@@ -47,6 +47,7 @@ const BellSVG = () => (
 
 const DETAIL_TILES = [
   { icon: '📅', label: 'Ամսաթիվ',  value: '18 Մայիս 2026' },
+  { icon: '⏰', label: 'Ժամ',       value: '9:00' },
   { icon: '📍', label: 'Վայր',      value: '190 Ավագ Դպրոց' },
   { icon: '🎓', label: 'Դաս',       value: '12ԱԲ' },
 ];

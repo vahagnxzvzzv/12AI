@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { supabase } from '../lib/supabase';
 import './NameOverlay.css';
 
 const BellSVG = () => (
@@ -25,8 +26,20 @@ const BellSVG = () => (
 export default function NameOverlay({ onSubmit }) {
   const [name, setName] = useState('');
 
-  const handleSubmit = () => {
-    onSubmit(name.trim());
+  const handleSubmit = async () => {
+    const trimmed = name.trim();
+    if (trimmed) {
+      // Add to DB only if not already present
+      const { data } = await supabase
+        .from('guests')
+        .select('id')
+        .ilike('name', trimmed)
+        .limit(1);
+      if (!data || data.length === 0) {
+        await supabase.from('guests').insert({ name: trimmed });
+      }
+    }
+    onSubmit(trimmed);
   };
 
   const handleKeyDown = (e) => {
@@ -63,9 +76,7 @@ export default function NameOverlay({ onSubmit }) {
           </button>
         </div>
 
-        <button className="overlay-skip" onClick={() => onSubmit('')}>
-          Բաց թողնել
-        </button>
+
       </div>
     </div>
   );
