@@ -1,0 +1,141 @@
+/* ────────────────────────────────────────────
+   NameOverlay.css
+──────────────────────────────────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+
+  /* Light frosted-glass overlay */
+  background: rgba(255, 248, 235, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.overlay-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(232, 160, 32, 0.28);
+  border-radius: 28px;
+  padding: 3rem 2.5rem;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow:
+    0 4px 6px rgba(0,0,0,.04),
+    0 20px 60px rgba(200, 130, 20, 0.14);
+  animation: cardPop .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes cardPop {
+  from { opacity: 0; transform: scale(.94) translateY(16px); }
+  to   { opacity: 1; transform: scale(1)  translateY(0); }
+}
+
+.overlay-bell {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.4rem;
+}
+
+.overlay-bell svg {
+  filter: drop-shadow(0 4px 16px rgba(232,160,32,.4));
+  animation: bellSwing 1.4s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+@keyframes bellSwing {
+  0%   { transform: rotate(-16deg); }
+  100% { transform: rotate(16deg); }
+}
+
+.overlay-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: .5rem;
+  line-height: 1.2;
+}
+
+.overlay-sub {
+  font-size: .9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+  line-height: 1.6;
+}
+
+.overlay-row {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.overlay-input {
+  flex: 1;
+  min-width: 180px;
+  padding: .8rem 1.1rem;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  border: 1.5px solid rgba(200,130,20,.3);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: var(--warm-white);
+  color: var(--text-dark);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.overlay-input::placeholder {
+  color: var(--text-muted);
+}
+
+.overlay-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(232,160,32,.15);
+}
+
+.overlay-btn {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #fff;
+  font-weight: 700;
+  font-size: .95rem;
+  font-family: 'Inter', sans-serif;
+  padding: .8rem 1.6rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .18s, box-shadow .18s;
+  box-shadow: 0 4px 14px rgba(200,130,20,.3);
+}
+
+.overlay-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 22px rgba(200,130,20,.42);
+}
+
+.overlay-skip {
+  margin-top: 1rem;
+  font-size: .8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.overlay-skip:hover { color: var(--gold); }

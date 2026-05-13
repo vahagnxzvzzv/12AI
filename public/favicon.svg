@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bellGrad" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Glow background -->
+  <circle cx="32" cy="30" r="28" fill="url(#glowGrad)"/>
+
+  <!-- Bell body -->
+  <path d="M32 10 C20 10 14 21 14 33 L14 45 L50 45 L50 33 C50 21 44 10 32 10Z"
+        fill="url(#bellGrad)" filter="url(#glow)"/>
+
+  <!-- Shine highlight -->
+  <path d="M22 18 C20 23 19 28 19 33" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Clapper stem -->
+  <rect x="28" y="45" width="8" height="5" rx="3" fill="#b45309"/>
+
+  <!-- Clapper ball -->
+  <circle cx="32" cy="53" r="5" fill="#fbbf24"/>
+  <circle cx="30.5" cy="51.5" r="1.5" fill="white" opacity="0.5"/>
+
+  <!-- Top hook -->
+  <path d="M29 10 L29 6 Q32 3 35 6 L35 10" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Stars -->
+  <text x="4" y="16" font-size="8" opacity="0.9">✦</text>
+  <text x="50" y="16" font-size="6" opacity="0.7">✦</text>
+</svg>
